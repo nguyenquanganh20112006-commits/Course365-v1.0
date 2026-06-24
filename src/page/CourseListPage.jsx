@@ -1,7 +1,11 @@
+import CourseList from '../components/CourseList'
+import courses from './coursesMock'
+
 const CourseListPage = () => {
     return (
         <div>
-            <p>Course List sẽ nằm tại đây</p>
+            <h1>Courses</h1>
+            <CourseList courses={courses} />
         </div>
     );
 };
