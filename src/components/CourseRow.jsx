@@ -1,4 +1,4 @@
-const CourseRow = ({ course, onEdit, onDelete }) => {
+const CourseRow = ({ course, onEdit, onDelete, deletingId }) => {
     return (
         <tr>
             <td>
@@ -10,7 +10,9 @@ const CourseRow = ({ course, onEdit, onDelete }) => {
             <td>{course.status}</td>
             <td>
                 <button onClick={() => onEdit(course)}>Edit</button>
-                <button onClick={() => onDelete(course.id)}>Delete</button>
+                <button onClick={() => onDelete(course.id)} disabled={deletingId === course.id}>
+                    {deletingId === course.id ? 'Deleting…' : 'Delete'}
+                </button>
             </td>
         </tr>
     );

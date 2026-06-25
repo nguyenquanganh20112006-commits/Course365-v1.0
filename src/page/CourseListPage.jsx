@@ -9,6 +9,7 @@ const CourseListPage = () => {
     const [error, setError] = useState(null)
     const [showForm, setShowForm] = useState(false)
     const [editCourse, setEditCourse] = useState(null)
+    const [deletingId, setDeletingId] = useState(null)
 
     const fetchCourses = async () => {
         setIsLoading(true)
@@ -26,6 +27,25 @@ const CourseListPage = () => {
     useEffect(() => {
         fetchCourses()
     }, [])
+
+    const handleDelete = async (courseId) => {
+        const confirmed = window.confirm('Bạn có chắc muốn xoá khoá học này?')
+        if (!confirmed) return
+
+        setDeletingId(courseId)
+
+        try {
+            await fetch(`https://course365-api.onschoolbootcamp.edu.vn/courses/${courseId}`, {
+                method: 'DELETE'
+            })
+            setCourses(courses.filter(c => c.id !== courseId))
+            setDeletingId(null)
+            alert('Xoá thành công!')
+        } catch (err) {
+            setDeletingId(null)
+            alert('Không xoá được, thử lại sau')
+        }
+    }
 
     return (
         <div>
@@ -68,7 +88,7 @@ const CourseListPage = () => {
             )}
 
             {!isLoading && !error && courses.length > 0 && (
-                <CourseList courses={courses} onEdit={setEditCourse} />
+                <CourseList courses={courses} onEdit={setEditCourse} onDelete={handleDelete} deletingId={deletingId} />
             )}
         </div>
     );
