@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import CourseList from '../components/CourseList'
 import CourseFormCreate from '../components/CourseFormCreate'
+import CourseFormEdit from './CourseFormEdit'
 
 const CourseListPage = () => {
     const [courses, setCourses] = useState([])
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState(null)
     const [showForm, setShowForm] = useState(false)
+    const [editCourse, setEditCourse] = useState(null)
 
     const fetchCourses = async () => {
         setIsLoading(true)
@@ -41,6 +43,17 @@ const CourseListPage = () => {
                 />
             )}
 
+            {editCourse && (
+                <CourseFormEdit
+                    courseId={editCourse.id}
+                    onCancel={() => setEditCourse(null)}
+                    onSuccess={() => {
+                        fetchCourses()
+                        setEditCourse(null)
+                    }}
+                />
+            )}
+
             {isLoading && <p>Loading courses…</p>}
 
             {error && (
@@ -55,7 +68,7 @@ const CourseListPage = () => {
             )}
 
             {!isLoading && !error && courses.length > 0 && (
-                <CourseList courses={courses} />
+                <CourseList courses={courses} onEdit={setEditCourse} />
             )}
         </div>
     );

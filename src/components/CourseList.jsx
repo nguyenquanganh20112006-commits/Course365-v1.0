@@ -1,6 +1,6 @@
 import CourseRow from './CourseRow'
 
-const CourseList = ({ courses }) => {
+const CourseList = ({ courses, onEdit }) => {
     return (
         <table>
             <thead>
@@ -15,7 +15,7 @@ const CourseList = ({ courses }) => {
             </thead>
             <tbody>
                 {courses.map(course => (
-                    <CourseRow key={course.id} course={course} />
+                    <CourseRow key={course.id} course={course} onEdit={onEdit} />
                 ))}
             </tbody>
         </table>

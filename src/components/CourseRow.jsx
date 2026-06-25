@@ -1,4 +1,4 @@
-const CourseRow = ({ course }) => {
+const CourseRow = ({ course, onEdit, onDelete }) => {
     return (
         <tr>
             <td>
@@ -9,8 +9,8 @@ const CourseRow = ({ course }) => {
             <td>{course.price}</td>
             <td>{course.status}</td>
             <td>
-                <button>Edit</button>
-                <button>Delete</button>
+                <button onClick={() => onEdit(course)}>Edit</button>
+                <button onClick={() => onDelete(course.id)}>Delete</button>
             </td>
         </tr>
     );

@@ -21,6 +21,7 @@ const CourseFormCreate = ({ onCancel, onSuccess }) => {
     const validateForm = () => {
         const newErrors = {}
         if (!formData.title) newErrors.title = 'Tiêu đề không được để trống.'
+        if (!formData.category) newErrors.category = 'Category không được để trống.'
         if (formData.price === '') newErrors.price = 'Giá không được để trống.'
         if (Number(formData.price) < 0) newErrors.price = 'Giá không được để âm'
         setErrors(newErrors)
@@ -62,7 +63,7 @@ const CourseFormCreate = ({ onCancel, onSuccess }) => {
 
             <label>Category</label>
             <select name="category" value={formData.category} onChange={handleChange}>
-                <option value="category">Select a category</option>
+                <option value="">Select a category</option>
                 <option value="development">Development</option>
                 <option value="design">Design</option>
                 <option value="data Science">Data Science</option>
