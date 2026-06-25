@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import CourseList from '../components/CourseList'
+import CourseFormCreate from './CourseFormCreate'
 
 const CourseListPage = () => {
     const [courses, setCourses] = useState([])
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState(null)
+    const [showForm, setShowForm] = useState(false)
 
     const fetchCourses = async () => {
         setIsLoading(true)
@@ -26,6 +28,10 @@ const CourseListPage = () => {
     return (
         <div>
             <h1>Courses</h1>
+
+            <button onClick={() => setShowForm(true)}>+ Create Course</button>
+
+            {showForm && <CourseFormCreate onCancel={() => setShowForm(false)} />}
 
             {isLoading && <p>Loading courses…</p>}
 
