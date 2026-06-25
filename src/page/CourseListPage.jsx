@@ -1,11 +1,48 @@
+import { useState, useEffect } from 'react'
 import CourseList from '../components/CourseList'
-import courses from './coursesMock'
 
 const CourseListPage = () => {
+    const [courses, setCourses] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
+    const [error, setError] = useState(null)
+
+    const fetchCourses = async () => {
+        setIsLoading(true)
+        setError(null)
+        try {
+            const res = await fetch('https://course365-api.onschoolbootcamp.edu.vn/courses/')
+            const data = await res.json()
+            setCourses(data)
+            setIsLoading(false)
+        } catch (err) {
+            setError(err.message)
+            setIsLoading(false)
+        }
+    }
+    useEffect(() => {
+        fetchCourses()
+    }, [])
+
     return (
         <div>
             <h1>Courses</h1>
-            <CourseList courses={courses} />
+
+            {isLoading && <p>Loading courses…</p>}
+
+            {error && (
+                <div>
+                    <p>{error}</p>
+                    <button onClick={fetchCourses}>Retry</button>
+                </div>
+            )}
+
+            {!isLoading && !error && courses.length === 0 && (
+                <p>Không có course nào.</p>
+            )}
+
+            {!isLoading && !error && courses.length > 0 && (
+                <CourseList courses={courses} />
+            )}
         </div>
     );
 };
