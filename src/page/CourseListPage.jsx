@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import CourseList from '../components/CourseList'
-import CourseFormCreate from './CourseFormCreate'
+import CourseFormCreate from '../components/CourseFormCreate'
 
 const CourseListPage = () => {
     const [courses, setCourses] = useState([])
@@ -31,7 +31,15 @@ const CourseListPage = () => {
 
             <button onClick={() => setShowForm(true)}>+ Create Course</button>
 
-            {showForm && <CourseFormCreate onCancel={() => setShowForm(false)} />}
+            {showForm && (
+                <CourseFormCreate
+                    onCancel={() => setShowForm(false)}
+                    onSuccess={() => {
+                        fetchCourses()
+                        setShowForm(false)
+                    }}
+                />
+            )}
 
             {isLoading && <p>Loading courses…</p>}
 
