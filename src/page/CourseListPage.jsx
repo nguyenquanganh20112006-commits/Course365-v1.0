@@ -13,6 +13,7 @@ const CourseListPage = () => {
     const [searchText, setSearchText] = useState('')
     const [filterCategory, setFilterCategory] = useState('All')
     const [filterLevel, setFilterLevel] = useState('All')
+    const [isAutoRefresh, setIsAutoRefresh] = useState(false)
 
     const fetchCourses = async () => {
         setIsLoading(true)
@@ -30,6 +31,17 @@ const CourseListPage = () => {
     useEffect(() => {
         fetchCourses()
     }, [])
+
+    useEffect(() => {
+        if (!isAutoRefresh) return
+
+        const intervalId = setInterval(() => {
+            console.log('Auto refresh at', new Date())
+            fetchCourses()
+        }, 30000)
+
+        return () => clearInterval(intervalId)
+    }, [isAutoRefresh])
 
     const handleDelete = async (courseId) => {
         const confirmed = window.confirm('Bạn có chắc muốn xoá khoá học này?')
@@ -130,6 +142,15 @@ const CourseListPage = () => {
                 <span>Active: {activeCourses}</span>
                 <span>Draft: {draftCourses}</span>
             </div>
+
+            <label>
+                <input
+                    type="checkbox"
+                    checked={isAutoRefresh}
+                    onChange={(e) => setIsAutoRefresh(e.target.checked)}
+                />
+                Auto Refresh (30s)
+            </label>
 
             {!isLoading && !error && filteredCourses.length > 0 && (
                 <CourseList courses={filteredCourses} onEdit={setEditCourse} onDelete={handleDelete} deletingId={deletingId} />
