@@ -2,7 +2,7 @@ import CourseRow from './CourseRow'
 
 const CourseList = ({ courses, onEdit, onDelete, deletingId }) => {
     return (
-        <table>
+        <table className="course-table">
             <thead>
                 <tr>
                     <th>Course Info</th>

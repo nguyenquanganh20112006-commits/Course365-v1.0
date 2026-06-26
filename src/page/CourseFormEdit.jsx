@@ -74,45 +74,58 @@ const CourseFormEdit = ({ courseId, onCancel, onSuccess, updateCourse }) => {
 
     return (
         <div>
-            <h2>Edit Course</h2>
-            {submitError && <p>{submitError}</p>}
+            <h2 className="form-title">Edit Course</h2>
+            {submitError && <p className="form-error-global">{submitError}</p>}
 
-            <label>Title</label>
-            <input name="title" value={formData.title || ''} onChange={handleChange} />
-            {errors.title && <p>{errors.title}</p>}
+            <div className="form-field">
+                <label>Title</label>
+                <input name="title" value={formData.title || ''} onChange={handleChange} />
+            </div>
+            {errors.title && <p className="form-field-error">{errors.title}</p>}
 
-            <label>Category</label>
-            <select name="category" value={formData.category || ''} onChange={handleChange}>
-                <option value="">Select a category</option>
-                <option value="development">Development</option>
-                <option value="design">Design</option>
-                <option value="data Science">Data Science</option>
-                <option value="darketing">Marketing</option>
-                <option value="business">Business</option>
-            </select>
-            {errors.category && <p>{errors.category}</p>}
+            <div className="form-field">
+                <label>Category</label>
+                <select name="category" value={formData.category || ''} onChange={handleChange}>
+                    <option value="">Select a category</option>
+                    <option value="development">Development</option>
+                    <option value="design">Design</option>
+                    <option value="data Science">Data Science</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="business">Business</option>
+                </select>
+            </div>
+            {errors.category && <p className="form-field-error">{errors.category}</p>}
 
-            <label>Level</label>
-            <select name="level" value={formData.level || ''} onChange={handleChange}>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-            </select>
+            <div className="form-field">
+                <label>Level</label>
+                <select name="level" value={formData.level || ''} onChange={handleChange}>
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
 
-            <label>Price</label>
-            <input name="price" value={formData.price || ''} onChange={handleChange} />
-            {errors.price && <p>{errors.price}</p>}
+            <div className="form-field">
+                <label>Price</label>
+                <input name="price" value={formData.price || ''} onChange={handleChange} />
+            </div>
+            {errors.price && <p className="form-field-error">{errors.price}</p>}
 
-            <label>Status</label>
-            <select name="status" value={formData.status || ''} onChange={handleChange}>
-                <option value="draft">Draft</option>
-                <option value="archived">Archived</option>
-            </select>
+            <div className="form-field">
+                <label>Status</label>
+                <select name="status" value={formData.status || ''} onChange={handleChange}>
+                    <option value="published">Active</option>
+                    <option value="draft">Draft</option>
+                    <option value="archived">Archived</option>
+                </select>
+            </div>
 
-            <button onClick={handleSubmit} disabled={isSubmitting}>
-                {isSubmitting ? 'Saving…' : 'Save'}
-            </button>
-            <button onClick={onCancel}>Cancel</button>
+            <div className="form-actions">
+                <button className="btn-save" onClick={handleSubmit} disabled={isSubmitting}>
+                    {isSubmitting ? 'Saving…' : 'Save'}
+                </button>
+                <button className="btn-cancel" onClick={onCancel}>Cancel</button>
+            </div>
         </div>
     )
 }

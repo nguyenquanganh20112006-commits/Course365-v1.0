@@ -1,16 +1,51 @@
-# React + Vite
+# Course365 v1.0 – Course Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Course365 là dashboard quản lý khoá học được xây dựng bằng React. App cho phép quản lý toàn bộ khoá học với đầy đủ chức năng CRUD, tìm kiếm, lọc theo danh mục và cấp độ, giao diện bám sát Design System.
 
-Currently, two official plugins are available:
+## Live Demo
+🔗  https://course365.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screenshots
+![Course List](src\components\screenshot\imageUI.png)
 
-## React Compiler
+## Features
+- 📋 Load danh sách khoá học từ API
+- ➕ Create khoá học mới
+- ✏️ Edit thông tin khoá học
+- 🗑️ Delete khoá học
+- 🔍 Search theo tên khoá học
+- 🔽 Filter theo Category và Level
+- 📊 Stats: số lượng Active / Draft
+- 🔄 Auto Refresh mỗi 30 giây
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
+- **React** (Vite)
+- **Fetch API** — gọi REST API
+- **CSS thuần** — không dùng UI library
 
-## Expanding the ESLint configuration
+## Run Locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Clone repo:
+```bash
+   git clone <your-repo-url>
+   cd course365
+```
+
+2. Cài dependencies:
+```bash
+   npm install
+```
+
+3. Chạy dev server:
+```bash
+   npm run dev
+```
+
+4. Mở trình duyệt tại `http://localhost:5173`
+
+> API: `https://course365-api.onschoolbootcamp.edu.vn/courses/`
+
+## Build
+```bash
+npm run build
+```

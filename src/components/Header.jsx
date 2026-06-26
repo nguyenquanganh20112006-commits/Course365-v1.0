@@ -1,14 +1,10 @@
 const Header = () => {
     return (
-        <header>
-            {/* Logo + Text */}
-            <div>
-                <span>📘</span>
-                <span>Course365</span>
+        <header className="header">
+            <div></div>
+            <div className="header-right">
+                <div className="header-avatar">QA</div>
             </div>
-
-            {/* Avatar */}
-            <div>J</div>
         </header>
     );
 };

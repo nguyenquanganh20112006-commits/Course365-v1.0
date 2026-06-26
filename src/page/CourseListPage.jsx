@@ -15,7 +15,7 @@ const CourseListPage = () => {
     const [filterLevel, setFilterLevel] = useState('All')
     const [isAutoRefresh, setIsAutoRefresh] = useState(false)
 
-    
+
 
     useEffect(() => {
         if (!isAutoRefresh) return
@@ -59,31 +59,44 @@ const CourseListPage = () => {
     const draftCourses = courses.filter(c => c.status === 'draft').length
     return (
         <div>
-            <h1>Courses</h1>
+            <div className="page-header">
+                <div>
+                    <h1 className="page-title">Courses</h1>
+                    <p className="page-subtitle">Manage your educational content, track students, and analyze performance.</p>
+                </div>
+                <button className="btn-primary" onClick={() => setShowForm(true)}>+ Create Course</button>
+            </div>
 
-            <button onClick={() => setShowForm(true)}>+ Create Course</button>
 
             {showForm && (
-                <CourseFormCreate
-                    onCancel={() => setShowForm(false)}
-                    onSuccess={() => {
-                        reloadCourses()
-                        setShowForm(false)
-                    }}
-                    createCourse={createCourse}
-                />
+                <div className="modal-overlay">
+                    <div className="modal-content">
+                        <CourseFormCreate
+                            onCancel={() => setShowForm(false)}
+                            onSuccess={() => {
+                                reloadCourses()
+                                setShowForm(false)
+                            }}
+                            createCourse={createCourse}
+                        />
+                    </div>
+                </div>
             )}
 
             {editCourse && (
-                <CourseFormEdit
-                    courseId={editCourse.id}
-                    onCancel={() => setEditCourse(null)}
-                    onSuccess={() => {
-                        reloadCourses()
-                        setEditCourse(null)
-                    }}
-                    updateCourse={updateCourse}
-                />
+                <div className="modal-overlay">
+                    <div className="modal-content">
+                        <CourseFormEdit
+                            courseId={editCourse.id}
+                            onCancel={() => setEditCourse(null)}
+                            onSuccess={() => {
+                                reloadCourses()
+                                setEditCourse(null)
+                            }}
+                            updateCourse={updateCourse}
+                        />
+                    </div>
+                </div>
             )}
 
             {isLoading && <p>Loading courses…</p>}
@@ -98,33 +111,35 @@ const CourseListPage = () => {
             {!isLoading && !error && courses.length === 0 && (
                 <p>Không có course nào.</p>
             )}
-
-            <input
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Search courses..."
-            />
-
-            <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
-                <option value="All">All</option>
-                <option value="Design">Design</option>
-                <option value="Programming">Programming</option>
-                <option value="Marketing">Marketing</option>
-                <option value="Data Science">Data Science</option>
-                <option value="Business">Business</option>
-            </select>
-
-            <select value={filterLevel} onChange={(e) => setFilterLevel(e.target.value)}>
-                <option value="All">All</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-            </select>
-
-            <div>
-                <span>Total: {totalCourses}</span>
-                <span>Active: {activeCourses}</span>
-                <span>Draft: {draftCourses}</span>
+            <div className="filters-bar">
+                <div className="filters-left">
+                    <div className="search-wrapper">
+                        <span>🔍</span>
+                        <input
+                            value={searchText}
+                            onChange={(e) => setSearchText(e.target.value)}
+                            placeholder="Search courses..."
+                        />
+                    </div>
+                    <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
+                        <option value="All">All Status</option>
+                        <option value="Design">Design</option>
+                        <option value="Development">Development</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Business">Business</option>
+                    </select>
+                    <select value={filterLevel} onChange={(e) => setFilterLevel(e.target.value)}>
+                        <option value="All">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div className="filters-right">
+                    <span className="stat-active">● {activeCourses} Active</span>
+                    <span className="stat-draft">● {draftCourses} Draft</span>
+                </div>
             </div>
 
             <label>
