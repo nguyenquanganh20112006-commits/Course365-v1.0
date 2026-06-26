@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const CourseFormEdit = ({ courseId, onCancel, onSuccess }) => {
+const CourseFormEdit = ({ courseId, onCancel, onSuccess, updateCourse }) => {
     const [formData, setFormData] = useState({})
     const [isLoadingForm, setIsLoadingForm] = useState(true)
     const [loadError, setLoadError] = useState(null)
@@ -63,13 +63,7 @@ const CourseFormEdit = ({ courseId, onCancel, onSuccess }) => {
         }
 
         try {
-            const res = await fetch(`https://course365-api.onschoolbootcamp.edu.vn/courses/${courseId}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(courseData)
-            })
-            const data = await res.json()
-            console.log('Updated:', data)
+            await updateCourse(courseId, courseData)
             setIsSubmitting(false)
             onSuccess()
         } catch (err) {

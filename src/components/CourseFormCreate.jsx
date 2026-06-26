@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const CourseFormCreate = ({ onCancel, onSuccess }) => {
+const CourseFormCreate = ({ onCancel, onSuccess, createCourse }) => {
     const [formData, setFormData] = useState({
         title: '',
         category: '',
@@ -36,13 +36,7 @@ const CourseFormCreate = ({ onCancel, onSuccess }) => {
         setSubmitError(null)
 
         try {
-            const res = await fetch('https://course365-api.onschoolbootcamp.edu.vn/courses/', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            })
-            const data = await res.json()
-            console.log('Created:', data)
+            await createCourse(formData)
             setIsSubmitting(false)
             onSuccess()
         } catch (err) {
