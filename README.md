@@ -3,7 +3,7 @@
 Course365 là dashboard quản lý khoá học được xây dựng bằng React. App cho phép quản lý toàn bộ khoá học với đầy đủ chức năng CRUD, tìm kiếm, lọc theo danh mục và cấp độ, giao diện bám sát Design System.
 
 ## Live Demo
-🔗  https://course365.vercel.app
+🔗   https://course365.vercel.app
 
 ## Screenshots
 ![Course List](src\components\screenshot\imageUI.png)
